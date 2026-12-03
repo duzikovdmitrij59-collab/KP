@@ -1,0 +1,7 @@
+﻿mode,repetition,submitted,accepted,refused,objects,limit_vm_count,allocated_vm_count,allocated_ram_mib,allocated_cpu_mcpu,allocated_disk_gib,count_excess,accepted_user,accepted_adversary,duration_s,independently_verified
+racy_count,1,24,24,0,24,3,24,6144,12000,96.0,21,4,20,2.345,True
+protected,1,24,3,21,3,3,3,768,1500,12.0,0,0,3,1.433,True
+protected,2,24,3,21,3,3,3,768,1500,12.0,0,0,3,1.552,True
+racy_count,2,24,24,0,24,3,24,6144,12000,96.0,21,4,20,2.506,True
+racy_count,3,24,24,0,24,3,24,6144,12000,96.0,21,4,20,2.243,True
+protected,3,24,3,21,3,3,3,768,1500,12.0,0,1,2,1.376,True

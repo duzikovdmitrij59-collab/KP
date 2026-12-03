@@ -1,0 +1,28 @@
+groups:
+  - name: pattern
+    rules:
+      - alert: PatternNodeMissing
+        expr: (count(up{job="nodes"} == 1) or vector(0)) < 3
+        for: 30s
+        labels: {severity: warning}
+        annotations: {summary: 'Мониторинг видит менее трёх узлов стенда'}
+      - alert: PatternScrapeTargetDown
+        expr: up == 0
+        for: 30s
+        labels: {severity: warning}
+        annotations: {summary: 'Не опрашивается цель {{ $labels.job }} / {{ $labels.instance }}'}
+      - alert: PatternLedgerUnavailable
+        expr: max(pattern_ledger_up) == 0
+        for: 15s
+        labels: {severity: critical}
+        annotations: {summary: 'Все доступные СР сообщают о недоступности БД учёта'}
+      - alert: PatternTechnicalErrors
+        expr: sum(rate(pattern_http_requests_total{service="sd",route="/api/v1/vm-requests",status=~"5.."}[1m])) > 0
+        for: 30s
+        labels: {severity: warning}
+        annotations: {summary: 'Технические ошибки при приёме заявок; ожидаемые 409 исключены'}
+      - alert: PatternOldOperation
+        expr: max(pattern_oldest_pending_seconds) > 30
+        for: 15s
+        labels: {severity: warning}
+        annotations: {summary: 'Незавершённая операция ожидает результата более 30 секунд'}

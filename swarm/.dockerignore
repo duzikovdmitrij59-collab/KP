@@ -1,0 +1,10 @@
+*
+!Dockerfile
+!requirements.lock
+!wheelhouse/
+!wheelhouse/*.whl
+!pattern/
+!pattern/*.py
+!pattern/*.sql
+!tools/
+!tools/*.py

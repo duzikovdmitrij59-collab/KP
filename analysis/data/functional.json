@@ -1,0 +1,232 @@
+{
+  "archive_sha256": "48547662deac813104211124ad3c63841f90032f5f4eb144bf35ba27474c1147",
+  "readiness_reports": [
+    "swarm_20261130T182713_096941Z"
+  ],
+  "runs": [
+    {
+      "report": "swarm_20261130T182722_708466Z",
+      "replicas": 1,
+      "sha256": "672a833c28452928e2bf00404978234a5b08507c8af4ca04f39294980d8b4483",
+      "started_at": "2026-11-30T18:27:22.708507+00:00",
+      "finished_at": "2026-11-30T18:27:28.727581+00:00",
+      "postgres_version": "17.12 (Debian 17.12-1.pgdg12+1)",
+      "checks": 8,
+      "http_calls": 98,
+      "http_202": 30,
+      "http_409": 68,
+      "unique_completed_across_reset_cases": 15,
+      "api_creation_calls": 15,
+      "accounting_verified": true
+    },
+    {
+      "report": "swarm_20261130T183439_926433Z",
+      "replicas": 2,
+      "sha256": "1eba933b58c8cffa90784996c1aeb5339a4699beb004b051d0a8a6646f96e92e",
+      "started_at": "2026-11-30T18:34:39.926456+00:00",
+      "finished_at": "2026-11-30T18:34:45.232246+00:00",
+      "postgres_version": "17.12 (Debian 17.12-1.pgdg12+1)",
+      "checks": 8,
+      "http_calls": 98,
+      "http_202": 30,
+      "http_409": 68,
+      "unique_completed_across_reset_cases": 15,
+      "api_creation_calls": 15,
+      "accounting_verified": true
+    }
+  ],
+  "case_records": [
+    {
+      "replicas": 1,
+      "case": "disk",
+      "repetition": 1,
+      "http_calls": 2,
+      "http_202": 1,
+      "http_409": 1,
+      "unique_completed": 1,
+      "api_creation_calls": 1,
+      "accounting_verified": true,
+      "remaining_reserved": 0
+    },
+    {
+      "replicas": 1,
+      "case": "concurrent",
+      "repetition": 1,
+      "http_calls": 24,
+      "http_202": 3,
+      "http_409": 21,
+      "unique_completed": 3,
+      "api_creation_calls": 3,
+      "accounting_verified": true,
+      "remaining_reserved": 0
+    },
+    {
+      "replicas": 1,
+      "case": "disk",
+      "repetition": 2,
+      "http_calls": 2,
+      "http_202": 1,
+      "http_409": 1,
+      "unique_completed": 1,
+      "api_creation_calls": 1,
+      "accounting_verified": true,
+      "remaining_reserved": 0
+    },
+    {
+      "replicas": 1,
+      "case": "concurrent",
+      "repetition": 2,
+      "http_calls": 24,
+      "http_202": 3,
+      "http_409": 21,
+      "unique_completed": 3,
+      "api_creation_calls": 3,
+      "accounting_verified": true,
+      "remaining_reserved": 0
+    },
+    {
+      "replicas": 1,
+      "case": "disk",
+      "repetition": 3,
+      "http_calls": 2,
+      "http_202": 1,
+      "http_409": 1,
+      "unique_completed": 1,
+      "api_creation_calls": 1,
+      "accounting_verified": true,
+      "remaining_reserved": 0
+    },
+    {
+      "replicas": 1,
+      "case": "concurrent",
+      "repetition": 3,
+      "http_calls": 24,
+      "http_202": 3,
+      "http_409": 21,
+      "unique_completed": 3,
+      "api_creation_calls": 3,
+      "accounting_verified": true,
+      "remaining_reserved": 0
+    },
+    {
+      "replicas": 1,
+      "case": "equal_rules",
+      "repetition": 1,
+      "http_calls": 4,
+      "http_202": 2,
+      "http_409": 2,
+      "unique_completed": 2,
+      "api_creation_calls": 2,
+      "accounting_verified": true,
+      "remaining_reserved": 0
+    },
+    {
+      "replicas": 1,
+      "case": "idempotency",
+      "repetition": 1,
+      "http_calls": 16,
+      "http_202": 16,
+      "http_409": 0,
+      "unique_completed": 1,
+      "api_creation_calls": 1,
+      "accounting_verified": true,
+      "remaining_reserved": 0
+    },
+    {
+      "replicas": 2,
+      "case": "disk",
+      "repetition": 1,
+      "http_calls": 2,
+      "http_202": 1,
+      "http_409": 1,
+      "unique_completed": 1,
+      "api_creation_calls": 1,
+      "accounting_verified": true,
+      "remaining_reserved": 0
+    },
+    {
+      "replicas": 2,
+      "case": "concurrent",
+      "repetition": 1,
+      "http_calls": 24,
+      "http_202": 3,
+      "http_409": 21,
+      "unique_completed": 3,
+      "api_creation_calls": 3,
+      "accounting_verified": true,
+      "remaining_reserved": 0
+    },
+    {
+      "replicas": 2,
+      "case": "disk",
+      "repetition": 2,
+      "http_calls": 2,
+      "http_202": 1,
+      "http_409": 1,
+      "unique_completed": 1,
+      "api_creation_calls": 1,
+      "accounting_verified": true,
+      "remaining_reserved": 0
+    },
+    {
+      "replicas": 2,
+      "case": "concurrent",
+      "repetition": 2,
+      "http_calls": 24,
+      "http_202": 3,
+      "http_409": 21,
+      "unique_completed": 3,
+      "api_creation_calls": 3,
+      "accounting_verified": true,
+      "remaining_reserved": 0
+    },
+    {
+      "replicas": 2,
+      "case": "disk",
+      "repetition": 3,
+      "http_calls": 2,
+      "http_202": 1,
+      "http_409": 1,
+      "unique_completed": 1,
+      "api_creation_calls": 1,
+      "accounting_verified": true,
+      "remaining_reserved": 0
+    },
+    {
+      "replicas": 2,
+      "case": "concurrent",
+      "repetition": 3,
+      "http_calls": 24,
+      "http_202": 3,
+      "http_409": 21,
+      "unique_completed": 3,
+      "api_creation_calls": 3,
+      "accounting_verified": true,
+      "remaining_reserved": 0
+    },
+    {
+      "replicas": 2,
+      "case": "equal_rules",
+      "repetition": 1,
+      "http_calls": 4,
+      "http_202": 2,
+      "http_409": 2,
+      "unique_completed": 2,
+      "api_creation_calls": 2,
+      "accounting_verified": true,
+      "remaining_reserved": 0
+    },
+    {
+      "replicas": 2,
+      "case": "idempotency",
+      "repetition": 1,
+      "http_calls": 16,
+      "http_202": 16,
+      "http_409": 0,
+      "unique_completed": 1,
+      "api_creation_calls": 1,
+      "accounting_verified": true,
+      "remaining_reserved": 0
+    }
+  ]
+}

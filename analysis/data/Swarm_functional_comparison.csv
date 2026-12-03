@@ -1,0 +1,17 @@
+﻿replicas,case,repetition,http_calls,http_202,http_409,unique_completed,api_creation_calls,accounting_verified,remaining_reserved
+1,disk,1,2,1,1,1,1,True,0
+1,concurrent,1,24,3,21,3,3,True,0
+1,disk,2,2,1,1,1,1,True,0
+1,concurrent,2,24,3,21,3,3,True,0
+1,disk,3,2,1,1,1,1,True,0
+1,concurrent,3,24,3,21,3,3,True,0
+1,equal_rules,1,4,2,2,2,2,True,0
+1,idempotency,1,16,16,0,1,1,True,0
+2,disk,1,2,1,1,1,1,True,0
+2,concurrent,1,24,3,21,3,3,True,0
+2,disk,2,2,1,1,1,1,True,0
+2,concurrent,2,24,3,21,3,3,True,0
+2,disk,3,2,1,1,1,1,True,0
+2,concurrent,3,24,3,21,3,3,True,0
+2,equal_rules,1,4,2,2,2,2,True,0
+2,idempotency,1,16,16,0,1,1,True,0

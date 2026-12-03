@@ -1,0 +1,147 @@
+version: '3.8'
+
+x-app: &app
+  image: vm-pattern:swarm34
+  networks: [app]
+  read_only: true
+  tmpfs: [/tmp]
+  stop_grace_period: 10s
+  healthcheck:
+    test: [CMD, python, -c, "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health/live', timeout=2).read()"]
+    interval: 10s
+    timeout: 3s
+    retries: 3
+    start_period: 90s
+  logging:
+    driver: json-file
+    options: {max-size: 10m, max-file: '3'}
+
+x-worker-deploy: &worker-deploy
+  replicas: 1
+  placement:
+    constraints: [node.role==worker]
+    max_replicas_per_node: 1
+  resources:
+    limits: {cpus: '0.75', memory: 256M}
+    reservations: {cpus: '0.10', memory: 96M}
+  restart_policy: {condition: any, delay: 3s}
+  update_config: {parallelism: 1, order: stop-first, failure_action: rollback}
+
+services:
+  db:
+    image: postgres:17.12-bookworm
+    environment:
+      POSTGRES_DB: pattern
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD_FILE: /run/secrets/postgres_password
+      POSTGRES_INITDB_ARGS: --auth-host=scram-sha-256
+    command: [postgres, -c, shared_buffers=128MB, -c, max_connections=120, -c, jit=off]
+    secrets: [postgres_password, app_db_password]
+    configs:
+      - source: db_init
+        target: /docker-entrypoint-initdb.d/10-pattern.sh
+        mode: 0555
+    volumes: [database:/var/lib/postgresql/data]
+    networks: [app]
+    healthcheck:
+      test: [CMD-SHELL, pg_isready -U postgres -d pattern]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+      start_period: 60s
+    logging:
+      driver: json-file
+      options: {max-size: 10m, max-file: '3'}
+    deploy:
+      replicas: 1
+      placement: {constraints: [node.hostname==mgr01]}
+      resources:
+        limits: {cpus: '1.0', memory: 640M}
+        reservations: {cpus: '0.20', memory: 192M}
+      restart_policy: {condition: any, delay: 5s}
+
+  model-api:
+    <<: *app
+    command: [python, -m, uvicorn, 'pattern.model_api:app', --host, 0.0.0.0, --port, '8000', --no-access-log]
+    environment:
+      LAB_MODE: 'true'
+      API_BACKEND: model
+      MODEL_DB: /data/model.sqlite3
+      SV_KEY_FILE: /run/secrets/sv_key
+      ADMIN_KEY_FILE: /run/secrets/admin_key
+    secrets: [sv_key, admin_key]
+    volumes: [model_data:/data]
+    deploy:
+      replicas: 1
+      placement: {constraints: [node.hostname==mgr01]}
+      resources:
+        limits: {cpus: '0.50', memory: 192M}
+        reservations: {cpus: '0.10', memory: 64M}
+      restart_policy: {condition: any, delay: 3s}
+
+  sr:
+    <<: *app
+    command: [python, -m, uvicorn, 'pattern.sr:app', --host, 0.0.0.0, --port, '8000', --no-access-log]
+    environment:
+      LAB_MODE: 'true'
+      API_BACKEND: model
+      ALLOW_UNSAFE_BASELINE: 'false'
+      DATABASE_URL_FILE: /run/secrets/database_url
+      SD_KEY_FILE: /run/secrets/sd_key
+      SV_KEY_FILE: /run/secrets/sv_key
+      ADMIN_KEY_FILE: /run/secrets/admin_key
+    secrets: [database_url, sd_key, sv_key, admin_key]
+    deploy: *worker-deploy
+
+  sd:
+    <<: *app
+    environment:
+      LAB_MODE: 'true'
+      API_BACKEND: model
+      SR_URL: http://sr:8000
+      USER_KEY_FILE: /run/secrets/user_key
+      ATTACKER_KEY_FILE: /run/secrets/attacker_key
+      SD_KEY_FILE: /run/secrets/sd_key
+    secrets: [user_key, attacker_key, sd_key]
+    ports:
+      - target: 8000
+        published: 8800
+        protocol: tcp
+        mode: ingress
+    deploy: *worker-deploy
+
+  sv:
+    <<: *app
+    command: [python, -m, uvicorn, 'pattern.sv:app', --host, 0.0.0.0, --port, '8000', --no-access-log]
+    environment:
+      LAB_MODE: 'true'
+      API_BACKEND: model
+      SR_URL: http://sr:8000
+      API_URL: http://model-api:8000
+      SV_KEY_FILE: /run/secrets/sv_key
+    secrets: [sv_key]
+    deploy: *worker-deploy
+
+networks:
+  app:
+    driver: overlay
+    attachable: true
+
+volumes:
+  database:
+  model_data:
+
+configs:
+  db_init:
+    name: pattern_db_init_v34
+    file: ./deploy/init-db.sh
+
+secrets:
+  postgres_password: {file: ./secrets/postgres_password}
+  app_db_password: {file: ./secrets/app_db_password}
+  database_url: {file: ./secrets/database_url}
+  user_key: {file: ./secrets/user_key}
+  attacker_key: {file: ./secrets/attacker_key}
+  sd_key: {file: ./secrets/sd_key}
+  sv_key: {file: ./secrets/sv_key}
+  admin_key: {file: ./secrets/admin_key}

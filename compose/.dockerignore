@@ -1,0 +1,10 @@
+.venv
+.run
+.apt
+.pg_runtime
+.compose_runtime
+.env
+results
+tests
+__pycache__
+.pytest_cache

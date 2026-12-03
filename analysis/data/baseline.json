@@ -1,0 +1,1245 @@
+{
+  "source_folder": "baseline_20261201T060510Z_jKFPWJ",
+  "archive_sha256": "c45b9a284a3cd1f67848732b0655d1ab52bcb00d866e450a090ee087e6e4058e",
+  "verified_manifest_entries": 101,
+  "full_cases": 12,
+  "total_http_calls": 7808,
+  "http_202": 3815,
+  "http_409": 3993,
+  "technical_http_errors": 0,
+  "unique_ledger_operations": 7808,
+  "unique_completed_objects_across_reset_cases": 3815,
+  "guard": {
+    "before": "false",
+    "during": "true",
+    "after": "false"
+  },
+  "mode_restoration": {
+    "at": "2026-12-01T06:12:06.797238+00:00",
+    "before_mode": "protected",
+    "before_paused": false,
+    "mode": "protected",
+    "paused": false,
+    "requests_and_budgets_erased": false
+  },
+  "metrics_folder": "metrics_20261201T063143_726621Z",
+  "started_at": "2026-12-01T06:05:37.240529+00:00",
+  "finished_at": "2026-12-01T06:12:05.115127+00:00",
+  "cases": [
+    {
+      "case": "disk",
+      "mode": "protected",
+      "repetition": 1,
+      "submitted": 2,
+      "accepted": 1,
+      "refused": 1,
+      "objects": 1,
+      "pending_after_drain": 0,
+      "allocated_vm_count": 1,
+      "allocated_ram_mib": 256,
+      "allocated_cpu_mcpu": 500,
+      "allocated_disk_gib": 8.0,
+      "limits_vm_count": 6,
+      "limits_ram_mib": 8192,
+      "limits_cpu_mcpu": 8000,
+      "limits_disk_gib": 40.0,
+      "budget_excess": [],
+      "source_folder": "disk_protected_rep1",
+      "passed": true,
+      "started_at": "2026-12-01T06:05:37.869285+00:00",
+      "finished_at": "2026-12-01T06:05:38.582241+00:00",
+      "completion_p50_ms": 265.461,
+      "completion_p95_ms": 265.461
+    },
+    {
+      "case": "disk",
+      "mode": "count_only",
+      "repetition": 1,
+      "submitted": 2,
+      "accepted": 2,
+      "refused": 0,
+      "objects": 2,
+      "pending_after_drain": 0,
+      "allocated_vm_count": 2,
+      "allocated_ram_mib": 512,
+      "allocated_cpu_mcpu": 1000,
+      "allocated_disk_gib": 58.0,
+      "limits_vm_count": 6,
+      "limits_ram_mib": 8192,
+      "limits_cpu_mcpu": 8000,
+      "limits_disk_gib": 40.0,
+      "budget_excess": [
+        {
+          "scope": "project:coursework",
+          "resource": "disk_bytes",
+          "limit": 42949672960,
+          "used": 62277025792,
+          "over": 19327352832,
+          "ratio": 1.45
+        },
+        {
+          "scope": "server",
+          "resource": "disk_bytes",
+          "limit": 42949672960,
+          "used": 62277025792,
+          "over": 19327352832,
+          "ratio": 1.45
+        }
+      ],
+      "source_folder": "disk_count_only_rep1",
+      "passed": true,
+      "started_at": "2026-12-01T06:05:38.600443+00:00",
+      "finished_at": "2026-12-01T06:05:39.319821+00:00",
+      "completion_p50_ms": 180.219,
+      "completion_p95_ms": 248.956
+    },
+    {
+      "case": "queue_overload",
+      "mode": "protected",
+      "repetition": 1,
+      "submitted": 1351,
+      "accepted": 3,
+      "refused": 1348,
+      "objects": 3,
+      "pending_after_drain": 0,
+      "allocated_vm_count": 3,
+      "allocated_ram_mib": 768,
+      "allocated_cpu_mcpu": 1500,
+      "allocated_disk_gib": 12.0,
+      "limits_vm_count": 10000,
+      "limits_ram_mib": 768,
+      "limits_cpu_mcpu": 1500,
+      "limits_disk_gib": 40.0,
+      "budget_excess": [],
+      "source_folder": "queue_overload_protected_rep1",
+      "passed": true,
+      "started_at": "2026-12-01T06:05:39.867232+00:00",
+      "finished_at": "2026-12-01T06:06:27.800098+00:00",
+      "completion_p50_ms": 96.788,
+      "completion_p95_ms": 134.745,
+      "duration_s": 45,
+      "clients": 24,
+      "offered_max_rps": 48,
+      "actual_started_rps": 30.0222,
+      "measurement_start": "2026-12-01T06:05:39.867232+00:00",
+      "measurement_end": "2026-12-01T06:06:24.867232+00:00",
+      "completed_in_window": 3,
+      "completed_rps": 0.0667,
+      "pending_at_measurement_end": 0,
+      "queue_overload_observed": false,
+      "http_202_p95_ms": 114.499,
+      "http_409_p95_ms": 1100.237,
+      "last_completion_after_window_s": 0,
+      "actor_codes": {
+        "user": {
+          "202": 1,
+          "409": 222
+        },
+        "adversary": {
+          "202": 2,
+          "409": 1126
+        }
+      },
+      "nodes": {
+        "mgr01": {
+          "cpu_percent": {
+            "min": 20.101452700858857,
+            "median": 45.89189287467461,
+            "max": 70.63636363636265
+          },
+          "ram_available_gib": {
+            "min": 1.8938179016113281,
+            "median": 1.9599800109863281,
+            "max": 2.1121253967285156
+          },
+          "disk_available_gib": {
+            "min": 12.288787841796875,
+            "median": 12.289634704589844,
+            "max": 12.290599822998047
+          }
+        },
+        "wrk01": {
+          "cpu_percent": {
+            "min": 14.271168566701864,
+            "median": 24.983182123959335,
+            "max": 38.5988836160633
+          },
+          "ram_available_gib": {
+            "min": 1.400543212890625,
+            "median": 1.4034233093261719,
+            "max": 1.4119033813476562
+          },
+          "disk_available_gib": {
+            "min": 15.719062805175781,
+            "median": 15.719154357910156,
+            "max": 15.719219207763672
+          }
+        },
+        "wrk02": {
+          "cpu_percent": {
+            "min": 18.9560189814734,
+            "median": 24.51955418992322,
+            "max": 31.937601134527416
+          },
+          "ram_available_gib": {
+            "min": 1.4028053283691406,
+            "median": 1.4132003784179688,
+            "max": 1.4158515930175781
+          },
+          "disk_available_gib": {
+            "min": 15.711685180664062,
+            "median": 15.711772918701172,
+            "max": 15.711849212646484
+          }
+        }
+      },
+      "observed_targets_up": true,
+      "complete_target_set_at_all_points": false,
+      "target_grid_points": 9,
+      "complete_target_grid_points": 8,
+      "target_count_deviations": [
+        {
+          "at": "2026-12-01T10:05:40+04:00",
+          "seconds_from_start": 0.133,
+          "actual_jobs": {
+            "model-api": 1,
+            "sd": 2,
+            "sv": 2,
+            "sr": 1,
+            "nodes": 3,
+            "prometheus": 1
+          }
+        }
+      ],
+      "max_scrape_age_s": 4.859
+    },
+    {
+      "case": "queue_overload",
+      "mode": "count_only",
+      "repetition": 1,
+      "submitted": 1272,
+      "accepted": 1272,
+      "refused": 0,
+      "objects": 1272,
+      "pending_after_drain": 0,
+      "allocated_vm_count": 1272,
+      "allocated_ram_mib": 325632,
+      "allocated_cpu_mcpu": 636000,
+      "allocated_disk_gib": 5088.0,
+      "limits_vm_count": 10000,
+      "limits_ram_mib": 768,
+      "limits_cpu_mcpu": 1500,
+      "limits_disk_gib": 40.0,
+      "budget_excess": [
+        {
+          "scope": "project:coursework",
+          "resource": "ram_mib",
+          "limit": 768,
+          "used": 325632,
+          "over": 324864,
+          "ratio": 424.0
+        },
+        {
+          "scope": "project:coursework",
+          "resource": "cpu_mcpu",
+          "limit": 1500,
+          "used": 636000,
+          "over": 634500,
+          "ratio": 424.0
+        },
+        {
+          "scope": "project:coursework",
+          "resource": "disk_bytes",
+          "limit": 42949672960,
+          "used": 5463198400512,
+          "over": 5420248727552,
+          "ratio": 127.2
+        },
+        {
+          "scope": "server",
+          "resource": "ram_mib",
+          "limit": 768,
+          "used": 325632,
+          "over": 324864,
+          "ratio": 424.0
+        },
+        {
+          "scope": "server",
+          "resource": "cpu_mcpu",
+          "limit": 1500,
+          "used": 636000,
+          "over": 634500,
+          "ratio": 424.0
+        },
+        {
+          "scope": "server",
+          "resource": "disk_bytes",
+          "limit": 42949672960,
+          "used": 5463198400512,
+          "over": 5420248727552,
+          "ratio": 127.2
+        }
+      ],
+      "source_folder": "queue_overload_count_only_rep1",
+      "passed": true,
+      "started_at": "2026-12-01T06:06:28.541276+00:00",
+      "finished_at": "2026-12-01T06:07:47.632382+00:00",
+      "completion_p50_ms": 21833.003,
+      "completion_p95_ms": 28128.027,
+      "duration_s": 45,
+      "clients": 24,
+      "offered_max_rps": 48,
+      "actual_started_rps": 28.2667,
+      "measurement_start": "2026-12-01T06:06:28.541276+00:00",
+      "measurement_end": "2026-12-01T06:07:13.541276+00:00",
+      "completed_in_window": 640,
+      "completed_rps": 14.2222,
+      "pending_at_measurement_end": 615,
+      "queue_overload_observed": true,
+      "http_202_p95_ms": 1199.138,
+      "http_409_p95_ms": null,
+      "last_completion_after_window_s": 29.289,
+      "actor_codes": {
+        "user": {
+          "202": 215
+        },
+        "adversary": {
+          "202": 1057
+        }
+      },
+      "nodes": {
+        "mgr01": {
+          "cpu_percent": {
+            "min": 80.53636363636377,
+            "median": 87.1911419792366,
+            "max": 87.75476809512448
+          },
+          "ram_available_gib": {
+            "min": 1.8040771484375,
+            "median": 1.8449974060058594,
+            "max": 1.8947868347167969
+          },
+          "disk_available_gib": {
+            "min": 12.286216735839844,
+            "median": 12.28717041015625,
+            "max": 12.288108825683594
+          }
+        },
+        "wrk01": {
+          "cpu_percent": {
+            "min": 44.95554626279423,
+            "median": 48.86363636363637,
+            "max": 49.84454262804937
+          },
+          "ram_available_gib": {
+            "min": 1.3899497985839844,
+            "median": 1.4011764526367188,
+            "max": 1.4049758911132812
+          },
+          "disk_available_gib": {
+            "min": 15.718868255615234,
+            "median": 15.718952178955078,
+            "max": 15.71902084350586
+          }
+        },
+        "wrk02": {
+          "cpu_percent": {
+            "min": 34.64426625938706,
+            "median": 38.60909090909197,
+            "max": 39.337466591516915
+          },
+          "ram_available_gib": {
+            "min": 1.3895492553710938,
+            "median": 1.4029541015625,
+            "max": 1.4125747680664062
+          },
+          "disk_available_gib": {
+            "min": 15.711490631103516,
+            "median": 15.71157455444336,
+            "max": 15.711650848388672
+          }
+        }
+      },
+      "observed_targets_up": true,
+      "complete_target_set_at_all_points": true,
+      "target_grid_points": 9,
+      "complete_target_grid_points": 9,
+      "target_count_deviations": [],
+      "max_scrape_age_s": 4.859
+    },
+    {
+      "case": "disk",
+      "mode": "count_only",
+      "repetition": 2,
+      "submitted": 2,
+      "accepted": 2,
+      "refused": 0,
+      "objects": 2,
+      "pending_after_drain": 0,
+      "allocated_vm_count": 2,
+      "allocated_ram_mib": 512,
+      "allocated_cpu_mcpu": 1000,
+      "allocated_disk_gib": 58.0,
+      "limits_vm_count": 6,
+      "limits_ram_mib": 8192,
+      "limits_cpu_mcpu": 8000,
+      "limits_disk_gib": 40.0,
+      "budget_excess": [
+        {
+          "scope": "project:coursework",
+          "resource": "disk_bytes",
+          "limit": 42949672960,
+          "used": 62277025792,
+          "over": 19327352832,
+          "ratio": 1.45
+        },
+        {
+          "scope": "server",
+          "resource": "disk_bytes",
+          "limit": 42949672960,
+          "used": 62277025792,
+          "over": 19327352832,
+          "ratio": 1.45
+        }
+      ],
+      "source_folder": "disk_count_only_rep2",
+      "passed": true,
+      "started_at": "2026-12-01T06:07:47.639421+00:00",
+      "finished_at": "2026-12-01T06:07:48.655137+00:00",
+      "completion_p50_ms": 178.531,
+      "completion_p95_ms": 254.398
+    },
+    {
+      "case": "disk",
+      "mode": "protected",
+      "repetition": 2,
+      "submitted": 2,
+      "accepted": 1,
+      "refused": 1,
+      "objects": 1,
+      "pending_after_drain": 0,
+      "allocated_vm_count": 1,
+      "allocated_ram_mib": 256,
+      "allocated_cpu_mcpu": 500,
+      "allocated_disk_gib": 8.0,
+      "limits_vm_count": 6,
+      "limits_ram_mib": 8192,
+      "limits_cpu_mcpu": 8000,
+      "limits_disk_gib": 40.0,
+      "budget_excess": [],
+      "source_folder": "disk_protected_rep2",
+      "passed": true,
+      "started_at": "2026-12-01T06:07:48.658352+00:00",
+      "finished_at": "2026-12-01T06:07:49.377733+00:00",
+      "completion_p50_ms": 248.065,
+      "completion_p95_ms": 248.065
+    },
+    {
+      "case": "queue_overload",
+      "mode": "count_only",
+      "repetition": 2,
+      "submitted": 1289,
+      "accepted": 1289,
+      "refused": 0,
+      "objects": 1289,
+      "pending_after_drain": 0,
+      "allocated_vm_count": 1289,
+      "allocated_ram_mib": 329984,
+      "allocated_cpu_mcpu": 644500,
+      "allocated_disk_gib": 5156.0,
+      "limits_vm_count": 10000,
+      "limits_ram_mib": 768,
+      "limits_cpu_mcpu": 1500,
+      "limits_disk_gib": 40.0,
+      "budget_excess": [
+        {
+          "scope": "project:coursework",
+          "resource": "ram_mib",
+          "limit": 768,
+          "used": 329984,
+          "over": 329216,
+          "ratio": 429.6667
+        },
+        {
+          "scope": "project:coursework",
+          "resource": "cpu_mcpu",
+          "limit": 1500,
+          "used": 644500,
+          "over": 643000,
+          "ratio": 429.6667
+        },
+        {
+          "scope": "project:coursework",
+          "resource": "disk_bytes",
+          "limit": 42949672960,
+          "used": 5536212844544,
+          "over": 5493263171584,
+          "ratio": 128.9
+        },
+        {
+          "scope": "server",
+          "resource": "ram_mib",
+          "limit": 768,
+          "used": 329984,
+          "over": 329216,
+          "ratio": 429.6667
+        },
+        {
+          "scope": "server",
+          "resource": "cpu_mcpu",
+          "limit": 1500,
+          "used": 644500,
+          "over": 643000,
+          "ratio": 429.6667
+        },
+        {
+          "scope": "server",
+          "resource": "disk_bytes",
+          "limit": 42949672960,
+          "used": 5536212844544,
+          "over": 5493263171584,
+          "ratio": 128.9
+        }
+      ],
+      "source_folder": "queue_overload_count_only_rep2",
+      "passed": true,
+      "started_at": "2026-12-01T06:07:49.918418+00:00",
+      "finished_at": "2026-12-01T06:09:08.122443+00:00",
+      "completion_p50_ms": 23532.8,
+      "completion_p95_ms": 29204.886,
+      "duration_s": 45,
+      "clients": 24,
+      "offered_max_rps": 48,
+      "actual_started_rps": 28.6444,
+      "measurement_start": "2026-12-01T06:07:49.918418+00:00",
+      "measurement_end": "2026-12-01T06:08:34.918418+00:00",
+      "completed_in_window": 628,
+      "completed_rps": 13.9556,
+      "pending_at_measurement_end": 651,
+      "queue_overload_observed": true,
+      "http_202_p95_ms": 1159.979,
+      "http_409_p95_ms": null,
+      "last_completion_after_window_s": 30.383,
+      "actor_codes": {
+        "user": {
+          "202": 216
+        },
+        "adversary": {
+          "202": 1073
+        }
+      },
+      "nodes": {
+        "mgr01": {
+          "cpu_percent": {
+            "min": 47.53540973472159,
+            "median": 49.32635138820891,
+            "max": 74.76363636363617
+          },
+          "ram_available_gib": {
+            "min": 1.8743324279785156,
+            "median": 1.89678955078125,
+            "max": 1.986602783203125
+          },
+          "disk_available_gib": {
+            "min": 12.2822265625,
+            "median": 12.283294677734375,
+            "max": 12.284564971923828
+          }
+        },
+        "wrk01": {
+          "cpu_percent": {
+            "min": 32.49090909091055,
+            "median": 34.40909090909123,
+            "max": 42.163636363637295
+          },
+          "ram_available_gib": {
+            "min": 1.3878860473632812,
+            "median": 1.3922309875488281,
+            "max": 1.4000167846679688
+          },
+          "disk_available_gib": {
+            "min": 15.718685150146484,
+            "median": 15.718765258789062,
+            "max": 15.71883773803711
+          }
+        },
+        "wrk02": {
+          "cpu_percent": {
+            "min": 19.95454545454447,
+            "median": 21.69857633774901,
+            "max": 31.254545454546378
+          },
+          "ram_available_gib": {
+            "min": 1.3933792114257812,
+            "median": 1.3983993530273438,
+            "max": 1.4111785888671875
+          },
+          "disk_available_gib": {
+            "min": 15.711307525634766,
+            "median": 15.711387634277344,
+            "max": 15.711467742919922
+          }
+        }
+      },
+      "observed_targets_up": true,
+      "complete_target_set_at_all_points": true,
+      "target_grid_points": 9,
+      "complete_target_grid_points": 9,
+      "target_count_deviations": [],
+      "max_scrape_age_s": 4.859
+    },
+    {
+      "case": "queue_overload",
+      "mode": "protected",
+      "repetition": 2,
+      "submitted": 1317,
+      "accepted": 3,
+      "refused": 1314,
+      "objects": 3,
+      "pending_after_drain": 0,
+      "allocated_vm_count": 3,
+      "allocated_ram_mib": 768,
+      "allocated_cpu_mcpu": 1500,
+      "allocated_disk_gib": 12.0,
+      "limits_vm_count": 10000,
+      "limits_ram_mib": 768,
+      "limits_cpu_mcpu": 1500,
+      "limits_disk_gib": 40.0,
+      "budget_excess": [],
+      "source_folder": "queue_overload_protected_rep2",
+      "passed": true,
+      "started_at": "2026-12-01T06:09:08.905158+00:00",
+      "finished_at": "2026-12-01T06:09:56.999303+00:00",
+      "completion_p50_ms": 65.047,
+      "completion_p95_ms": 131.668,
+      "duration_s": 45,
+      "clients": 24,
+      "offered_max_rps": 48,
+      "actual_started_rps": 29.2667,
+      "measurement_start": "2026-12-01T06:09:08.905158+00:00",
+      "measurement_end": "2026-12-01T06:09:53.905158+00:00",
+      "completed_in_window": 3,
+      "completed_rps": 0.0667,
+      "pending_at_measurement_end": 0,
+      "queue_overload_observed": false,
+      "http_202_p95_ms": 164.438,
+      "http_409_p95_ms": 1115.891,
+      "last_completion_after_window_s": 0,
+      "actor_codes": {
+        "user": {
+          "202": 1,
+          "409": 221
+        },
+        "adversary": {
+          "202": 2,
+          "409": 1093
+        }
+      },
+      "nodes": {
+        "mgr01": {
+          "cpu_percent": {
+            "min": 48.79906907398177,
+            "median": 51.03725386811261,
+            "max": 71.7181818181813
+          },
+          "ram_available_gib": {
+            "min": 1.7885475158691406,
+            "median": 1.8206748962402344,
+            "max": 1.8476982116699219
+          },
+          "disk_available_gib": {
+            "min": 12.27883529663086,
+            "median": 12.279666900634766,
+            "max": 12.280418395996094
+          }
+        },
+        "wrk01": {
+          "cpu_percent": {
+            "min": 32.68304212650746,
+            "median": 34.47153584610469,
+            "max": 40.32835766622313
+          },
+          "ram_available_gib": {
+            "min": 1.379608154296875,
+            "median": 1.3915023803710938,
+            "max": 1.3996810913085938
+          },
+          "disk_available_gib": {
+            "min": 15.718486785888672,
+            "median": 15.718570709228516,
+            "max": 15.718643188476562
+          }
+        },
+        "wrk02": {
+          "cpu_percent": {
+            "min": 21.010527081326313,
+            "median": 22.554545454544993,
+            "max": 30.745454545454276
+          },
+          "ram_available_gib": {
+            "min": 1.3926506042480469,
+            "median": 1.3996620178222656,
+            "max": 1.4169998168945312
+          },
+          "disk_available_gib": {
+            "min": 15.711101531982422,
+            "median": 15.711196899414062,
+            "max": 15.711273193359375
+          }
+        }
+      },
+      "observed_targets_up": true,
+      "complete_target_set_at_all_points": true,
+      "target_grid_points": 9,
+      "complete_target_grid_points": 9,
+      "target_count_deviations": [],
+      "max_scrape_age_s": 4.859
+    },
+    {
+      "case": "disk",
+      "mode": "protected",
+      "repetition": 3,
+      "submitted": 2,
+      "accepted": 1,
+      "refused": 1,
+      "objects": 1,
+      "pending_after_drain": 0,
+      "allocated_vm_count": 1,
+      "allocated_ram_mib": 256,
+      "allocated_cpu_mcpu": 500,
+      "allocated_disk_gib": 8.0,
+      "limits_vm_count": 6,
+      "limits_ram_mib": 8192,
+      "limits_cpu_mcpu": 8000,
+      "limits_disk_gib": 40.0,
+      "budget_excess": [],
+      "source_folder": "disk_protected_rep3",
+      "passed": true,
+      "started_at": "2026-12-01T06:09:57.006232+00:00",
+      "finished_at": "2026-12-01T06:09:57.856327+00:00",
+      "completion_p50_ms": 264.089,
+      "completion_p95_ms": 264.089
+    },
+    {
+      "case": "disk",
+      "mode": "count_only",
+      "repetition": 3,
+      "submitted": 2,
+      "accepted": 2,
+      "refused": 0,
+      "objects": 2,
+      "pending_after_drain": 0,
+      "allocated_vm_count": 2,
+      "allocated_ram_mib": 512,
+      "allocated_cpu_mcpu": 1000,
+      "allocated_disk_gib": 58.0,
+      "limits_vm_count": 6,
+      "limits_ram_mib": 8192,
+      "limits_cpu_mcpu": 8000,
+      "limits_disk_gib": 40.0,
+      "budget_excess": [
+        {
+          "scope": "project:coursework",
+          "resource": "disk_bytes",
+          "limit": 42949672960,
+          "used": 62277025792,
+          "over": 19327352832,
+          "ratio": 1.45
+        },
+        {
+          "scope": "server",
+          "resource": "disk_bytes",
+          "limit": 42949672960,
+          "used": 62277025792,
+          "over": 19327352832,
+          "ratio": 1.45
+        }
+      ],
+      "source_folder": "disk_count_only_rep3",
+      "passed": true,
+      "started_at": "2026-12-01T06:09:57.860764+00:00",
+      "finished_at": "2026-12-01T06:09:58.678631+00:00",
+      "completion_p50_ms": 171.784,
+      "completion_p95_ms": 242.174
+    },
+    {
+      "case": "queue_overload",
+      "mode": "protected",
+      "repetition": 3,
+      "submitted": 1331,
+      "accepted": 3,
+      "refused": 1328,
+      "objects": 3,
+      "pending_after_drain": 0,
+      "allocated_vm_count": 3,
+      "allocated_ram_mib": 768,
+      "allocated_cpu_mcpu": 1500,
+      "allocated_disk_gib": 12.0,
+      "limits_vm_count": 10000,
+      "limits_ram_mib": 768,
+      "limits_cpu_mcpu": 1500,
+      "limits_disk_gib": 40.0,
+      "budget_excess": [],
+      "source_folder": "queue_overload_protected_rep3",
+      "passed": true,
+      "started_at": "2026-12-01T06:09:59.229849+00:00",
+      "finished_at": "2026-12-01T06:10:47.017527+00:00",
+      "completion_p50_ms": 88.705,
+      "completion_p95_ms": 93.405,
+      "duration_s": 45,
+      "clients": 24,
+      "offered_max_rps": 48,
+      "actual_started_rps": 29.5778,
+      "measurement_start": "2026-12-01T06:09:59.229849+00:00",
+      "measurement_end": "2026-12-01T06:10:44.229849+00:00",
+      "completed_in_window": 3,
+      "completed_rps": 0.0667,
+      "pending_at_measurement_end": 0,
+      "queue_overload_observed": false,
+      "http_202_p95_ms": 86.011,
+      "http_409_p95_ms": 1090.785,
+      "last_completion_after_window_s": 0,
+      "actor_codes": {
+        "user": {
+          "202": 1,
+          "409": 222
+        },
+        "adversary": {
+          "202": 2,
+          "409": 1106
+        }
+      },
+      "nodes": {
+        "mgr01": {
+          "cpu_percent": {
+            "min": 77.88181818181825,
+            "median": 84.1911965237001,
+            "max": 84.75426825942249
+          },
+          "ram_available_gib": {
+            "min": 1.7825584411621094,
+            "median": 1.7987251281738281,
+            "max": 1.8184051513671875
+          },
+          "disk_available_gib": {
+            "min": 12.276477813720703,
+            "median": 12.277324676513672,
+            "max": 12.278240203857422
+          }
+        },
+        "wrk01": {
+          "cpu_percent": {
+            "min": 43.95556444428151,
+            "median": 46.81818181818016,
+            "max": 47.2808596519922
+          },
+          "ram_available_gib": {
+            "min": 1.3847846984863281,
+            "median": 1.3968696594238281,
+            "max": 1.4008369445800781
+          },
+          "disk_available_gib": {
+            "min": 15.71828842163086,
+            "median": 15.718372344970703,
+            "max": 15.718448638916016
+          }
+        },
+        "wrk02": {
+          "cpu_percent": {
+            "min": 34.31818181818183,
+            "median": 37.007945599010085,
+            "max": 38.01930873984249
+          },
+          "ram_available_gib": {
+            "min": 1.3946762084960938,
+            "median": 1.4058837890625,
+            "max": 1.4125289916992188
+          },
+          "disk_available_gib": {
+            "min": 15.710918426513672,
+            "median": 15.711002349853516,
+            "max": 15.711082458496094
+          }
+        }
+      },
+      "observed_targets_up": true,
+      "complete_target_set_at_all_points": true,
+      "target_grid_points": 9,
+      "complete_target_grid_points": 9,
+      "target_count_deviations": [],
+      "max_scrape_age_s": 4.859
+    },
+    {
+      "case": "queue_overload",
+      "mode": "count_only",
+      "repetition": 3,
+      "submitted": 1236,
+      "accepted": 1236,
+      "refused": 0,
+      "objects": 1236,
+      "pending_after_drain": 0,
+      "allocated_vm_count": 1236,
+      "allocated_ram_mib": 316416,
+      "allocated_cpu_mcpu": 618000,
+      "allocated_disk_gib": 4944.0,
+      "limits_vm_count": 10000,
+      "limits_ram_mib": 768,
+      "limits_cpu_mcpu": 1500,
+      "limits_disk_gib": 40.0,
+      "budget_excess": [
+        {
+          "scope": "project:coursework",
+          "resource": "ram_mib",
+          "limit": 768,
+          "used": 316416,
+          "over": 315648,
+          "ratio": 412.0
+        },
+        {
+          "scope": "project:coursework",
+          "resource": "cpu_mcpu",
+          "limit": 1500,
+          "used": 618000,
+          "over": 616500,
+          "ratio": 412.0
+        },
+        {
+          "scope": "project:coursework",
+          "resource": "disk_bytes",
+          "limit": 42949672960,
+          "used": 5308579577856,
+          "over": 5265629904896,
+          "ratio": 123.6
+        },
+        {
+          "scope": "server",
+          "resource": "ram_mib",
+          "limit": 768,
+          "used": 316416,
+          "over": 315648,
+          "ratio": 412.0
+        },
+        {
+          "scope": "server",
+          "resource": "cpu_mcpu",
+          "limit": 1500,
+          "used": 618000,
+          "over": 616500,
+          "ratio": 412.0
+        },
+        {
+          "scope": "server",
+          "resource": "disk_bytes",
+          "limit": 42949672960,
+          "used": 5308579577856,
+          "over": 5265629904896,
+          "ratio": 123.6
+        }
+      ],
+      "source_folder": "queue_overload_count_only_rep3",
+      "passed": true,
+      "started_at": "2026-12-01T06:10:47.865012+00:00",
+      "finished_at": "2026-12-01T06:12:04.101629+00:00",
+      "completion_p50_ms": 21482.927,
+      "completion_p95_ms": 26644.756,
+      "duration_s": 45,
+      "clients": 24,
+      "offered_max_rps": 48,
+      "actual_started_rps": 27.4667,
+      "measurement_start": "2026-12-01T06:10:47.865012+00:00",
+      "measurement_end": "2026-12-01T06:11:32.865012+00:00",
+      "completed_in_window": 631,
+      "completed_rps": 14.0222,
+      "pending_at_measurement_end": 585,
+      "queue_overload_observed": true,
+      "http_202_p95_ms": 1297.28,
+      "http_409_p95_ms": null,
+      "last_completion_after_window_s": 27.491,
+      "actor_codes": {
+        "user": {
+          "202": 212
+        },
+        "adversary": {
+          "202": 1024
+        }
+      },
+      "nodes": {
+        "mgr01": {
+          "cpu_percent": {
+            "min": 81.6457882583965,
+            "median": 86.93636363636456,
+            "max": 87.39999999999948
+          },
+          "ram_available_gib": {
+            "min": 1.7618675231933594,
+            "median": 1.7810935974121094,
+            "max": 1.8011817932128906
+          },
+          "disk_available_gib": {
+            "min": 12.274139404296875,
+            "median": 12.27484130859375,
+            "max": 12.275798797607422
+          }
+        },
+        "wrk01": {
+          "cpu_percent": {
+            "min": 46.580846924490984,
+            "median": 49.100925437721166,
+            "max": 49.471808578339505
+          },
+          "ram_available_gib": {
+            "min": 1.3805389404296875,
+            "median": 1.3920021057128906,
+            "max": 1.4003868103027344
+          },
+          "disk_available_gib": {
+            "min": 15.718097686767578,
+            "median": 15.718177795410156,
+            "max": 15.718250274658203
+          }
+        },
+        "wrk02": {
+          "cpu_percent": {
+            "min": 36.41818181818136,
+            "median": 38.089783450607854,
+            "max": 39.027272727273
+          },
+          "ram_available_gib": {
+            "min": 1.39349365234375,
+            "median": 1.4033012390136719,
+            "max": 1.4111976623535156
+          },
+          "disk_available_gib": {
+            "min": 15.71072769165039,
+            "median": 15.710807800292969,
+            "max": 15.710887908935547
+          }
+        }
+      },
+      "observed_targets_up": true,
+      "complete_target_set_at_all_points": true,
+      "target_grid_points": 9,
+      "complete_target_grid_points": 9,
+      "target_count_deviations": [],
+      "max_scrape_age_s": 4.859
+    }
+  ],
+  "groups": [
+    {
+      "case": "disk",
+      "mode": "protected",
+      "repetitions": 3,
+      "submitted": {
+        "min": 2,
+        "median": 2,
+        "max": 2
+      },
+      "accepted": {
+        "min": 1,
+        "median": 1,
+        "max": 1
+      },
+      "refused": {
+        "min": 1,
+        "median": 1,
+        "max": 1
+      },
+      "allocated_disk_gib": {
+        "min": 8.0,
+        "median": 8.0,
+        "max": 8.0
+      },
+      "allocated_ram_mib": {
+        "min": 256,
+        "median": 256,
+        "max": 256
+      },
+      "allocated_cpu_mcpu": {
+        "min": 500,
+        "median": 500,
+        "max": 500
+      },
+      "completion_p95_ms": {
+        "min": 248.065,
+        "median": 264.089,
+        "max": 265.461
+      }
+    },
+    {
+      "case": "disk",
+      "mode": "count_only",
+      "repetitions": 3,
+      "submitted": {
+        "min": 2,
+        "median": 2,
+        "max": 2
+      },
+      "accepted": {
+        "min": 2,
+        "median": 2,
+        "max": 2
+      },
+      "refused": {
+        "min": 0,
+        "median": 0,
+        "max": 0
+      },
+      "allocated_disk_gib": {
+        "min": 58.0,
+        "median": 58.0,
+        "max": 58.0
+      },
+      "allocated_ram_mib": {
+        "min": 512,
+        "median": 512,
+        "max": 512
+      },
+      "allocated_cpu_mcpu": {
+        "min": 1000,
+        "median": 1000,
+        "max": 1000
+      },
+      "completion_p95_ms": {
+        "min": 242.174,
+        "median": 248.956,
+        "max": 254.398
+      }
+    },
+    {
+      "case": "queue_overload",
+      "mode": "protected",
+      "repetitions": 3,
+      "submitted": {
+        "min": 1317,
+        "median": 1331,
+        "max": 1351
+      },
+      "accepted": {
+        "min": 3,
+        "median": 3,
+        "max": 3
+      },
+      "refused": {
+        "min": 1314,
+        "median": 1328,
+        "max": 1348
+      },
+      "allocated_disk_gib": {
+        "min": 12.0,
+        "median": 12.0,
+        "max": 12.0
+      },
+      "allocated_ram_mib": {
+        "min": 768,
+        "median": 768,
+        "max": 768
+      },
+      "allocated_cpu_mcpu": {
+        "min": 1500,
+        "median": 1500,
+        "max": 1500
+      },
+      "completion_p95_ms": {
+        "min": 93.405,
+        "median": 131.668,
+        "max": 134.745
+      },
+      "actual_started_rps": {
+        "min": 29.2667,
+        "median": 29.5778,
+        "max": 30.0222
+      },
+      "completed_rps": {
+        "min": 0.0667,
+        "median": 0.0667,
+        "max": 0.0667
+      },
+      "pending_at_measurement_end": {
+        "min": 0,
+        "median": 0,
+        "max": 0
+      },
+      "last_completion_after_window_s": {
+        "min": 0,
+        "median": 0,
+        "max": 0
+      },
+      "http_202_p95_ms": {
+        "min": 86.011,
+        "median": 114.499,
+        "max": 164.438
+      },
+      "http_409_p95_ms": {
+        "min": 1090.785,
+        "median": 1100.237,
+        "max": 1115.891
+      }
+    },
+    {
+      "case": "queue_overload",
+      "mode": "count_only",
+      "repetitions": 3,
+      "submitted": {
+        "min": 1236,
+        "median": 1272,
+        "max": 1289
+      },
+      "accepted": {
+        "min": 1236,
+        "median": 1272,
+        "max": 1289
+      },
+      "refused": {
+        "min": 0,
+        "median": 0,
+        "max": 0
+      },
+      "allocated_disk_gib": {
+        "min": 4944.0,
+        "median": 5088.0,
+        "max": 5156.0
+      },
+      "allocated_ram_mib": {
+        "min": 316416,
+        "median": 325632,
+        "max": 329984
+      },
+      "allocated_cpu_mcpu": {
+        "min": 618000,
+        "median": 636000,
+        "max": 644500
+      },
+      "completion_p95_ms": {
+        "min": 26644.756,
+        "median": 28128.027,
+        "max": 29204.886
+      },
+      "actual_started_rps": {
+        "min": 27.4667,
+        "median": 28.2667,
+        "max": 28.6444
+      },
+      "completed_rps": {
+        "min": 13.9556,
+        "median": 14.0222,
+        "max": 14.2222
+      },
+      "pending_at_measurement_end": {
+        "min": 585,
+        "median": 615,
+        "max": 651
+      },
+      "last_completion_after_window_s": {
+        "min": 27.491,
+        "median": 29.289,
+        "max": 30.383
+      },
+      "http_202_p95_ms": {
+        "min": 1159.979,
+        "median": 1199.138,
+        "max": 1297.28
+      }
+    }
+  ],
+  "scope": "API model resource overcommit and real HTTP/executor queue; no physical extra VMs or Visual Studio probes"
+}

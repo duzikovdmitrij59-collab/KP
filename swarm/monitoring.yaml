@@ -1,0 +1,86 @@
+version: '3.8'
+services:
+  node-exporter:
+    image: prom/node-exporter:v1.11.1
+    hostname: '{{.Node.Hostname}}'
+    command:
+      - --path.rootfs=/host
+      - --path.procfs=/host/proc
+      - --path.sysfs=/host/sys
+      - '--collector.filesystem.mount-points-exclude=^/(dev|proc|sys|run|var/lib/docker/.+)($$|/)'
+    volumes:
+      - type: bind
+        source: /
+        target: /host
+        read_only: true
+        bind: {propagation: rslave}
+    networks: [monitor]
+    deploy:
+      mode: global
+      resources:
+        limits: {cpus: '0.25', memory: 96M}
+        reservations: {memory: 32M}
+      restart_policy: {condition: any, delay: 5s}
+
+  prometheus:
+    image: prom/prometheus:v3.16.0
+    command:
+      - --config.file=/etc/prometheus/prometheus.yml
+      - --storage.tsdb.path=/prometheus
+      - --storage.tsdb.retention.time=7d
+      - --storage.tsdb.retention.size=1GB
+    configs:
+      - {source: prometheus_config, target: /etc/prometheus/prometheus.yml}
+      - {source: alert_rules, target: /etc/prometheus/alerts.yml}
+    volumes: [prometheus_data:/prometheus]
+    networks: [app, monitor]
+    ports:
+      - {target: 9090, published: 9090, protocol: tcp, mode: ingress}
+    deploy:
+      replicas: 1
+      placement: {constraints: [node.hostname==mgr01]}
+      resources:
+        limits: {cpus: '0.50', memory: 384M}
+        reservations: {memory: 128M}
+      restart_policy: {condition: any, delay: 5s}
+
+  grafana:
+    image: grafana/grafana:13.3.2
+    environment:
+      GF_SECURITY_ADMIN_USER: admin
+      GF_SECURITY_ADMIN_PASSWORD__FILE: /run/secrets/grafana_password
+      GF_USERS_ALLOW_SIGN_UP: 'false'
+      GF_AUTH_ANONYMOUS_ENABLED: 'false'
+      GF_ANALYTICS_REPORTING_ENABLED: 'false'
+      GF_ANALYTICS_CHECK_FOR_UPDATES: 'false'
+    secrets: [grafana_password]
+    configs:
+      - {source: grafana_datasource, target: /etc/grafana/provisioning/datasources/pattern.yml}
+      - {source: grafana_provider, target: /etc/grafana/provisioning/dashboards/pattern.yml}
+      - {source: grafana_dashboard, target: /etc/grafana/dashboards/pattern.json}
+    volumes: [grafana_data:/var/lib/grafana]
+    networks: [monitor]
+    ports:
+      - {target: 3000, published: 3000, protocol: tcp, mode: ingress}
+    deploy:
+      replicas: 1
+      placement: {constraints: [node.hostname==mgr01]}
+      resources:
+        limits: {cpus: '0.50', memory: 384M}
+        reservations: {memory: 128M}
+      restart_policy: {condition: any, delay: 5s}
+
+networks:
+  app: {driver: overlay, attachable: true}
+  monitor: {driver: overlay}
+volumes:
+  prometheus_data:
+  grafana_data:
+configs:
+  prometheus_config: {name: pattern_prometheus_v34, file: ./monitoring/prometheus.yml}
+  alert_rules: {name: pattern_alerts_v34, file: ./monitoring/alerts.yml}
+  grafana_datasource: {name: pattern_datasource_v34, file: ./monitoring/datasource.yml}
+  grafana_provider: {name: pattern_dashboard_provider_v34, file: ./monitoring/provider.yml}
+  grafana_dashboard: {name: pattern_dashboard_v34, file: ./monitoring/dashboard.json}
+secrets:
+  grafana_password: {file: ./secrets/grafana_password}

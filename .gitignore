@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.env
+.env.*
+!.env.example
+secrets/
+.run/
+results/
+*.log
+*.pid
+*.sqlite*
+*.tar.gz
+.DS_Store

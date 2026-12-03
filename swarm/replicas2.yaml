@@ -1,0 +1,5 @@
+version: '3.8'
+services:
+  sd: {deploy: {replicas: 2}}
+  sr: {deploy: {replicas: 2}}
+  sv: {deploy: {replicas: 2}}

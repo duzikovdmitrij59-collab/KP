@@ -1,0 +1,101 @@
+name: vm-pattern-model-lab
+x-service: &service
+  build: .
+  restart: unless-stopped
+  read_only: true
+  tmpfs: [/tmp]
+  pids_limit: 128
+  cpus: 1.0
+  mem_limit: 384m
+  security_opt: [no-new-privileges:true]
+  cap_drop: [ALL]
+x-env: &env
+  LAB_MODE: "true"
+  API_BACKEND: model
+  SR_URL: http://sr:8000
+  API_URL: http://model-api:8000
+services:
+  db:
+    image: postgres:17-bookworm
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: bootstrap
+      POSTGRES_DB: pattern
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?run tools/configure.py}
+      APP_DB_PASSWORD: ${APP_DB_PASSWORD:?run tools/configure.py}
+    volumes:
+      - ledger-data:/var/lib/postgresql/data
+      - ./deploy/init-db.sh:/docker-entrypoint-initdb.d/10-pattern.sh:ro
+    networks: [ledger]
+    cpus: 1.0
+    mem_limit: 512m
+    healthcheck:
+      test: [CMD-SHELL, "pg_isready -U bootstrap -d pattern"]
+      interval: 2s
+      timeout: 2s
+      retries: 30
+  sr:
+    <<: *service
+    command: [python, -m, uvicorn, "pattern.sr:app", --host, 0.0.0.0, --port, "8000", --no-access-log]
+    environment:
+      <<: *env
+      SD_KEY: ${SD_KEY:?run tools/configure.py}
+      SV_KEY: ${SV_KEY:?run tools/configure.py}
+      ADMIN_KEY: ${ADMIN_KEY:?run tools/configure.py}
+      DATABASE_URL: postgresql://pattern_app:${APP_DB_PASSWORD}@db:5432/pattern
+      ALLOW_UNSAFE_BASELINE: "true"
+    networks: [control, ledger]
+    ports: ["127.0.0.1:8801:8000"]
+    depends_on:
+      db: {condition: service_healthy}
+    healthcheck:
+      test: [CMD, python, -c, "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health/ready')"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+  sd:
+    <<: *service
+    environment:
+      <<: *env
+      SD_KEY: ${SD_KEY:?run tools/configure.py}
+      USER_KEY: ${USER_KEY:?run tools/configure.py}
+      ATTACKER_KEY: ${ATTACKER_KEY:?run tools/configure.py}
+    networks: [client, control]
+    ports: ["127.0.0.1:8800:8000"]
+    depends_on:
+      sr: {condition: service_healthy}
+  sv:
+    <<: *service
+    command: [python, -m, uvicorn, "pattern.sv:app", --host, 0.0.0.0, --port, "8000", --no-access-log]
+    environment:
+      <<: *env
+      SV_KEY: ${SV_KEY:?run tools/configure.py}
+    networks: [control, hypervisor_access]
+    ports: ["127.0.0.1:8802:8000"]
+    depends_on:
+      sr: {condition: service_healthy}
+      model-api: {condition: service_healthy}
+  model-api:
+    <<: *service
+    command: [python, -m, uvicorn, "pattern.model_api:app", --host, 0.0.0.0, --port, "8000", --no-access-log]
+    environment:
+      <<: *env
+      SV_KEY: ${SV_KEY:?run tools/configure.py}
+      ADMIN_KEY: ${ADMIN_KEY:?run tools/configure.py}
+      MODEL_DB: /model-data/api.sqlite3
+    volumes: [model-data:/model-data]
+    networks: [hypervisor_access]
+    ports: ["127.0.0.1:8803:8000"]
+    healthcheck:
+      test: [CMD, python, -c, "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health/live')"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+networks:
+  client: {}
+  control: {internal: true}
+  ledger: {internal: true}
+  hypervisor_access: {internal: true}
+volumes:
+  ledger-data: {}
+  model-data: {}
