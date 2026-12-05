@@ -1,0 +1,35 @@
+{
+  "package": "cw_disk_capacity_v5",
+  "client_revision": 5,
+  "protocol": "cw-disk-capacity-v1",
+  "scope": "Real NTFS capacity exhaustion by test RAW files, real VS Code operation, live SD/SR admission; no extra UTM VMs and no SV execution",
+  "native_mac_windows_execution": "pending; source and fixtures tested; no native results included",
+  "verification": {
+    "python_and_powershell_tests_passed": 42,
+    "node_tests_passed": 15,
+    "powershell_parsing": true,
+    "csharp_compilation": true,
+    "shell_syntax": true
+  },
+  "fixes": [
+    "owned native process exit-code capture, asynchronous stdout/stderr and bounded timeout",
+    "Storage mount visibility wait and live filesystem free-space query",
+    "native disk-full handling at write, flush and dispose",
+    "single Windows client mutex and current-session/version preflight",
+    "guarded interrupted-run recovery and idempotent cleanup",
+    "atomic JSON receipts and complete Windows diagnostic ZIP transfer into Mac archive",
+    "fixed pending-operation field and cross-language scheduler/JSON/PowerShell/Python contract verification",
+    "temporary owned SR baseline flag with exact service restoration and all-replica preflight before Windows",
+    "actual SR FastAPI handler regression tests with fixture ledger and Docker service lifecycle",
+    "bounded EBUSY/EAGAIN retries within the unchanged absolute scheduled deadline",
+    "single-handle flush and hash readback with per-operation diagnostic stages",
+    "separate physical cleanup verification and explicit UTF-8 response encoding"
+  ],
+  "pool_mib": 1280,
+  "requests_per_comparison": 2,
+  "disk_request_gib": 1,
+  "disk_budget_gib": 1,
+  "vm_count_budget": 3,
+  "planned_phases": 8,
+  "primary_metric": "fraction of 12 scheduled VS Code save-and-verify operations completed within 2 seconds"
+}

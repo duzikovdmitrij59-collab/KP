@@ -1,4 +1,4 @@
-# Скрипты 1–47
+# Скрипты 1–64
 
 Нумерация соответствует приложениям последней версии курсовой. В рабочих файлах сохранены строки запуска и служебные пояснения. Вариант Swarm дополнен метриками Prometheus и блокировкой инициализации БД.
 
@@ -53,3 +53,26 @@
 | 47 | Пересчёт CPU за одинаковые 60 секунд | [analysis/analyze_availability_window.py](../analysis/analyze_availability_window.py) |
 
 Для скриптов 42–44 и 46 в приложении приведены основные фрагменты. По ссылкам доступны полные рабочие файлы.
+
+| 48 | План повторной серии измерений | [series_plan.py](../experiments/availability/series_plan.py) |
+| 49 | Проверка восьми замеров и трёх повторных сравнений | [analyze_series.py](../experiments/availability/analyze_series.py) |
+
+## Дисковый сценарий — приложение Г
+
+| Скрипт | Название | Файл |
+|---|---|---|
+| 50 | План дискового опыта и проверка первичных данных | [protocol.py](../experiments/disk_capacity/protocol.py) |
+| 51 | Управление дисковой серией с Mac | [run_disk.py](../experiments/disk_capacity/run_disk.py) |
+| 52 | Подготовка и восстановление сервиса СР | [manager_disk.py](../experiments/disk_capacity/manager_disk.py) |
+| 53 | Допуск заявок и сохранение состояния учёта | [remote_disk.py](../experiments/disk_capacity/remote_disk.py) |
+| 54 | Создание тестового тома, нагрузка и очистка | [windows/Pool.ps1](../experiments/disk_capacity/windows/Pool.ps1) |
+| 55 | Запуск измерений и сбор журналов Windows | [windows/Run-Disk.ps1](../experiments/disk_capacity/windows/Run-Disk.ps1) |
+| 56 | Закрытие тестового профиля VS Code | [windows/Owned-Editor.ps1](../experiments/disk_capacity/windows/Owned-Editor.ps1) |
+| 57 | Сохранение и проверка документа в VS Code | [windows/extension/extension.js](../experiments/disk_capacity/windows/extension/extension.js) |
+| 58 | Планирование операций с ограничением времени | [windows/extension/runner.js](../experiments/disk_capacity/windows/extension/runner.js) |
+| 59 | Независимая проверка итогов дисковой серии | [analyze_disk.py](../experiments/disk_capacity/analyze_disk.py) |
+| 60 | Запуск дисковой серии на Mac | [Start-Disk.command](../experiments/disk_capacity/Start-Disk.command) |
+| 61 | Восстановление стенда с Mac | [Cleanup-Disk.command](../experiments/disk_capacity/Cleanup-Disk.command) |
+| 62 | Запуск клиента дискового опыта в Windows | [windows/Start-Disk.cmd](../experiments/disk_capacity/windows/Start-Disk.cmd) |
+| 63 | Запуск очистки тестового тома в Windows | [windows/Cleanup-Disk.cmd](../experiments/disk_capacity/windows/Cleanup-Disk.cmd) |
+| 64 | Описание проверочного расширения VS Code | [windows/extension/package.json](../experiments/disk_capacity/windows/extension/package.json) |

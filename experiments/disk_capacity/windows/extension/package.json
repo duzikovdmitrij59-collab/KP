@@ -1,0 +1,1 @@
+{"name":"coursework-disk-probe","displayName":"Coursework disk capacity probe","publisher":"coursework","version":"1.0.0","engines":{"vscode":"^1.86.0"},"activationEvents":["onStartupFinished"],"main":"extension.js"}
