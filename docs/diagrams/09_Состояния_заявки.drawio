@@ -195,7 +195,7 @@
         <mxCell id="46" parent="1" value="Запрос проверен" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;align=center;verticalAlign=middle;spacing=0;fontFamily=Liberation Sans;fontSize=28.439576083517874;fontColor=#000;fontStyle=1;" vertex="1">
           <mxGeometry x="250.8800334984726" y="360.3294289781715" width="248.01057520488968" height="39.81540651692502" as="geometry"/>
         </mxCell>
-        <mxCell id="47" parent="1" value="&lt;div style=&quot;white-space:nowrap;line-height:31.67134609px;text-align:center;&quot;&gt;Права, параметры и частота допустимы&lt;br&gt;Решение СД записано&lt;/div&gt;" style="text;html=1;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;align=center;verticalAlign=middle;spacing=0;fontFamily=Liberation Sans;fontSize=25.854160075925343;fontColor=#000;fontStyle=0;" vertex="1">
+        <mxCell id="47" parent="1" value="&lt;div style=&quot;white-space:nowrap;line-height:31.67134609px;text-align:center;&quot;&gt;Права и параметры допустимы&lt;br&gt;Проверка СД пройдена&lt;/div&gt;" style="text;html=1;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;align=center;verticalAlign=middle;spacing=0;fontFamily=Liberation Sans;fontSize=25.854160075925343;fontColor=#000;fontStyle=0;" vertex="1">
           <mxGeometry x="131.699677527" y="422.26306944" width="486.371287147" height="67.8671701993" as="geometry"/>
         </mxCell>
         <mxCell id="49" parent="1" value="" style="strokeColor=#000;fillColor=#fff;strokeWidth=2.262239006643467;rounded=1;arcSize=5;" vertex="1">
@@ -320,4 +320,5 @@
         </mxCell>
         </root>
     </mxGraphModel>
-  </diagram></mxfile>
+  </diagram>
+  </mxfile>

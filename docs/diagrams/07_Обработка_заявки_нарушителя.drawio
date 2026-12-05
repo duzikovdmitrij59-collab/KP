@@ -31,7 +31,7 @@
         <mxCell id="9" parent="1" value="" style="strokeColor=#202020;fillColor=white;strokeWidth=2.0;rounded=0;" vertex="1">
           <mxGeometry x="40.0" y="300.0" width="620.0" height="105.0" as="geometry"/>
         </mxCell>
-        <mxCell id="10" parent="1" value="&lt;div style=&quot;white-space:nowrap;line-height:26.84px;text-align:center;&quot;&gt;СД: проверить права, параметры,&lt;br&gt;частоту обращений и ключ запроса&lt;/div&gt;" style="text;html=1;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;align=center;verticalAlign=middle;spacing=0;fontFamily=Liberation Sans;fontSize=22.0;fontColor=#202020;fontStyle=0;" vertex="1">
+        <mxCell id="10" parent="1" value="&lt;div style=&quot;white-space:nowrap;line-height:26.84px;text-align:center;&quot;&gt;СД: проверить права, параметры&lt;br&gt;и ключ запроса&lt;/div&gt;" style="text;html=1;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;align=center;verticalAlign=middle;spacing=0;fontFamily=Liberation Sans;fontSize=22.0;fontColor=#202020;fontStyle=0;" vertex="1">
           <mxGeometry x="165.70703125" y="323.68" width="368.5859375" height="57.64" as="geometry"/>
         </mxCell>
         <mxCell id="12" parent="1" value="" style="edgeStyle=none;rounded=0;html=0;endArrow=block;endFill=1;endSize=9;strokeColor=#202020;fillColor=none;strokeWidth=2.3;" edge="1">
@@ -76,7 +76,7 @@
         <mxCell id="24" parent="1" value="" style="strokeColor=#202020;fillColor=white;strokeWidth=2.0;rounded=0;" vertex="1">
           <mxGeometry x="40.0" y="630.0" width="620.0" height="140.0" as="geometry"/>
         </mxCell>
-        <mxCell id="25" parent="1" value="&lt;div style=&quot;white-space:nowrap;line-height:26.84px;text-align:center;&quot;&gt;СР: одной транзакцией проверить квоты&lt;br&gt;с учётом созданных ВМ и принятых заявок&lt;br&gt;Записать резерв количества ВМ,&lt;br&gt;дискового объёма, CPU и RAM&lt;/div&gt;" style="text;html=1;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;align=center;verticalAlign=middle;spacing=0;fontFamily=Liberation Sans;fontSize=22.0;fontColor=#202020;fontStyle=0;" vertex="1">
+        <mxCell id="25" parent="1" value="&lt;div style=&quot;white-space:nowrap;line-height:26.84px;text-align:center;&quot;&gt;СР: одной транзакцией проверить&lt;br&gt;частоту, квоты, выделения и резервы&lt;br&gt;Записать резерв количества ВМ,&lt;br&gt;дискового объёма, CPU и RAM&lt;/div&gt;" style="text;html=1;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;align=center;verticalAlign=middle;spacing=0;fontFamily=Liberation Sans;fontSize=22.0;fontColor=#202020;fontStyle=0;" vertex="1">
           <mxGeometry x="127.599609375" y="644.34" width="444.80078125" height="111.32" as="geometry"/>
         </mxCell>
         <mxCell id="29" parent="1" value="" style="edgeStyle=none;rounded=0;html=0;endArrow=block;endFill=1;endSize=9;strokeColor=#202020;fillColor=none;strokeWidth=2.3;" edge="1">
@@ -195,4 +195,5 @@
         </mxCell>
       </root>
     </mxGraphModel>
-  </diagram></mxfile>
+  </diagram>
+  </mxfile>

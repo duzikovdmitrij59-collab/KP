@@ -1,4 +1,4 @@
-# Скрипты 1–41
+# Скрипты 1–47
 
 Нумерация соответствует приложениям последней версии курсовой. В рабочих файлах сохранены строки запуска и служебные пояснения. Вариант Swarm дополнен метриками Prometheus и блокировкой инициализации БД.
 
@@ -45,3 +45,11 @@
 | 39 | Запуск адаптера UTM | [utm/Start-Bridge.command](../utm/Start-Bridge.command) |
 | 40 | Запуск демонстрационного опыта | [utm/Run-Demo.command](../utm/Run-Demo.command) |
 | 41 | Удаление копии и восстановление стенда | [utm/Cleanup-Demo.command](../utm/Cleanup-Demo.command) |
+| 42 | Подготовка ВМ и запуск измерений (фрагмент) | [experiments/availability/run_pair.py](../experiments/availability/run_pair.py) |
+| 43 | Допуск пяти заявок и проверка резерва (фрагмент) | [experiments/availability/remote_driver.py](../experiments/availability/remote_driver.py) |
+| 44 | Контрольная операция с файлом в VS Code (фрагмент) | [experiments/availability/windows/extension/extension.js](../experiments/availability/windows/extension/extension.js) |
+| 45 | Планирование операций и проверка срока | [experiments/availability/windows/extension/runner.js](../experiments/availability/windows/extension/runner.js) |
+| 46 | Проверка протокола и расчёт показателей (фрагмент) | [experiments/availability/analyze_pair.py](../experiments/availability/analyze_pair.py) |
+| 47 | Пересчёт CPU за одинаковые 60 секунд | [analysis/analyze_availability_window.py](../analysis/analyze_availability_window.py) |
+
+Для скриптов 42–44 и 46 в приложении приведены основные фрагменты. По ссылкам доступны полные рабочие файлы.
