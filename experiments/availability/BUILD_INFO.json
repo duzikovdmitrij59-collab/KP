@@ -1,0 +1,12 @@
+{
+  "package": "cw-vscode-availability-pair-v7-public-source",
+  "prepared_on": "2026-12-05",
+  "private_archives_included": false,
+  "optional_archive_tests": "Two tests skip when recovery_source.zip is absent",
+  "public_source_checks": {
+    "python_passed": 57,
+    "python_private_archive_tests_skipped": 2,
+    "node_probe_tests_passed": 9,
+    "shell_syntax": "passed"
+  }
+}

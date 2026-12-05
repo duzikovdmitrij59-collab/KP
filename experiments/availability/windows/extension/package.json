@@ -1,0 +1,11 @@
+{
+  "name": "course-availability-probe",
+  "displayName": "Course Availability Probe",
+  "description": "Local open edit save probe for an isolated coursework measurement",
+  "version": "2.0.0",
+  "publisher": "coursework-local",
+  "engines": { "vscode": "^1.75.0" },
+  "main": "./extension.js",
+  "activationEvents": ["workspaceContains:control-run.json"],
+  "capabilities": { "untrustedWorkspaces": { "supported": true } }
+}
