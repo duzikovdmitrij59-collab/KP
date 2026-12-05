@@ -31,7 +31,7 @@
    После клонирования репозитория выполняйте команды из папки `utm`, либо
    скопируйте её на Mac в `~/Downloads/cw_demo_utm`, как указано в инструкции.
 4. Исходный замер VS Code описан в [vscode/README_RU.md](vscode/README_RU.md).
-5. Нагрузочный опыт описан в [experiments/availability/README_RU.md](experiments/availability/README_RU.md).
+5. Нагрузочный опыт и автоматическая серия из трёх сравнений описаны в [experiments/availability/README_RU.md](experiments/availability/README_RU.md). Новая серия запускается командой `bash Start-Series.command` из этого каталога.
 
 Для другого стенда нужно изменить адреса узлов и идентификатор шаблона UTM.
 Скрипты настройки создают ключи локально. Файлы `.env`, `secrets` и результаты

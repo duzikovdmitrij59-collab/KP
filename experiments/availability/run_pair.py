@@ -82,7 +82,7 @@ def scp(*args):
 
 
 def remote(action):
-    check(action in ('setup','protected','pause','restore'),'Unknown remote action')
+    check(action in ('setup','protected','pause','restore','reset'),'Unknown remote action')
     print('mgr01: '+action+'. Если появится [sudo] password, введите пароль dmitry.',flush=True)
     ssh('cd "$HOME/'+REMOTE+'" && python3 remote_manager.py '+action,tty=True)
 
@@ -371,10 +371,10 @@ class Session:
         self.client_event('WINDOWS_ARCHIVE_SAVED',run_id=run_id,bytes=len(raw),late=late,validation_error=error)
 
     def measure(self,condition,ops,release_load=None):
-        run_id = condition+'_'+self.id
+        with self.lock:run_id = self.phase.get('id')
         start = time.monotonic()
         with self.lock:
-            check(self.phase.get('id')==run_id and self.phase.get('prepared'),'Editor must be prepared before loading the stand')
+            check(self.phase.get('id')==run_id and self.phase.get('condition')==condition and self.phase.get('prepared'),'Editor must be prepared before loading the stand')
             self.phase.update(state='ready',released_at_utc=now())
         self.client_event('MEASUREMENT_RELEASED',run_id=run_id)
         print('\nЗамер VS Code: '+condition+'. 12 операций за 60 секунд. Не трогайте тестовое окно.',flush=True)

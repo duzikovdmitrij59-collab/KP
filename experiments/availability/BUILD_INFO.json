@@ -1,12 +1,19 @@
 {
-  "package": "cw-vscode-availability-pair-v7-public-source",
+  "package": "cw-vscode-availability-series-v8",
   "prepared_on": "2026-12-05",
+  "source_base_commit": "05298b655239d1f6740ef0741e91e6fead1d7b52",
   "private_archives_included": false,
-  "optional_archive_tests": "Two tests skip when recovery_source.zip is absent",
-  "public_source_checks": {
-    "python_passed": 57,
+  "real_experiment_results_included": false,
+  "planned_measurements": 8,
+  "paired_repeats": 3,
+  "local_checks": {
+    "python_tests_run": 82,
+    "python_passed": 80,
     "python_private_archive_tests_skipped": 2,
     "node_probe_tests_passed": 9,
+    "powershell_controller_and_cleanup_fixture_cases": 3,
     "shell_syntax": "passed"
-  }
+  },
+  "local_test_platform": "Linux, fake UTM and VS Code API, PowerShell 7.4.6 controller fixtures",
+  "native_series_execution": "Requires execution on the existing Mac/UTM and Windows stand; no new native results are prefilled"
 }

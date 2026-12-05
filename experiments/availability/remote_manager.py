@@ -63,5 +63,5 @@ if __name__=='__main__':
     action=sys.argv[1]
     if action=='setup':setup()
     elif action=='restore':restore()
-    elif action in ['protected','snapshot','pause']:driver(action)
+    elif action in ['protected','snapshot','pause','reset']:driver(action)
     else:raise ValueError('Unknown action')

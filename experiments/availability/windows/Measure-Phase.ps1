@@ -1,6 +1,7 @@
 ﻿param([string]$CodePath = '', [ValidateSet('without_pattern','protected')][string]$Condition, [string]$RunId, [string]$OutputZip, [string]$ConnectionPath = '', [switch]$Standalone)
 $ErrorActionPreference = 'Stop'
 . (Join-Path $PSScriptRoot 'Client-Api.ps1')
+. (Join-Path $PSScriptRoot 'Owned-Editor.ps1')
 
 function Write-JsonFile($Path, $Value) {
     $json = ConvertTo-Json -InputObject $Value -Depth 20
@@ -223,6 +224,12 @@ try {
             start_delay_ms = $(if ($row) { $row.start_delay_ms } else { $null })
         }
     }
+    $editorCleanup = $null
+    if ($connection -and $connection.require_editor_cleanup) {
+        try { $editorCleanup = Stop-OwnedProbeEditor $CodePath $probeProfileDir }
+        catch { $editorCleanup = @{verified = $false; error = $_.Exception.Message} }
+        Write-JsonFile (Join-Path $export 'editor_cleanup.json') $editorCleanup
+    }
     $successful = @($normalized | Where-Object { $_.available }).Count
     $completedLatencies = @($normalized | Where-Object { $_.status -in @('ok','late_completion') } | ForEach-Object { [double]$_.latency_ms })
     $fatal = Test-Path -LiteralPath (Join-Path $evidence 'fatal.json')
@@ -248,6 +255,7 @@ try {
         scope = 'VS Code open/show/edit/save API acknowledgement and saved file verification; no login or human UI perception probe'
     }
     if ($ready) { $summary['editor_version'] = $ready.editor_version }
+    if ($editorCleanup) { $summary['editor_cleanup_verified'] = [bool]$editorCleanup.verified }
     $normalized | Export-Csv -LiteralPath (Join-Path $export 'probes.csv') -NoTypeInformation -Encoding UTF8
     Write-JsonFile (Join-Path $export 'summary.json') $summary
     if (Test-Path -LiteralPath $evidence) {

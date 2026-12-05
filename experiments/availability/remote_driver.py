@@ -75,6 +75,13 @@ def main(action):
         saved.write_text(json.dumps(snap,ensure_ascii=False,indent=2));saved.chmod(0o600)
         call('/lab/worker/pause',{})
     elif action=='protected':protected()
+    elif action=='reset':
+        check_clean()
+        call('/lab/worker/pause',{})
+        call('/lab/reset',{'limit':LIMIT,'mode':'protected','paused':True,'rate_limit':1000})
+        snap=call('/lab/snapshot')
+        if snap['requests'] or any(any(b[k].values()) for b in snap['budgets'] for k in ('allocated','reserved')):
+            raise RuntimeError('The next phase must start with an empty resource ledger')
     elif action=='snapshot':print(json.dumps(call('/lab/snapshot'),ensure_ascii=False))
     elif action=='pause':
         call('/lab/worker/pause',{})

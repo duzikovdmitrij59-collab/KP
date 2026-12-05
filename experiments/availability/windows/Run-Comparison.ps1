@@ -9,10 +9,15 @@ try {
     Invoke-PairRequest $connection '/client/connect' 'Post' @{} | Out-Null
     Write-Host 'Connected. Keep this window open. The Mac will prepare each load condition.'
     $seen = @{}
-    $until = [DateTime]::UtcNow.AddMinutes(40)
+    $minutes = 40
+    if ($connection.PSObject.Properties.Name -contains 'session_timeout_minutes') {
+        $minutes = [int]$connection.session_timeout_minutes
+        if ($minutes -lt 40 -or $minutes -gt 180) { throw 'Invalid session timeout' }
+    }
+    $until = [DateTime]::UtcNow.AddMinutes($minutes)
     while ([DateTime]::UtcNow -lt $until) {
         $phase = Invoke-PairRequest $connection '/client/phase'
-        if ($phase.state -eq 'finished') { Write-Host 'Both measurements are collected on the Mac.'; exit 0 }
+        if ($phase.state -eq 'finished') { Write-Host 'All planned measurements are collected on the Mac.'; exit 0 }
         if ($phase.state -eq 'failed') { throw ('Experiment stopped: ' + $phase.error) }
         if ($phase.state -eq 'prepare' -and -not $seen.ContainsKey([string]$phase.id)) {
             $id = [string]$phase.id
@@ -20,6 +25,7 @@ try {
             $condition = [string]$phase.condition
             if ($condition -notin @('without_pattern','protected')) { throw 'Unexpected condition' }
             $seen[$id] = $true
+            if ($phase.label) { Write-Host ('Phase {0}/{1}: {2}' -f $phase.index,$phase.total,$phase.label) }
             Write-Host ('Measuring condition: ' + $condition + '. Keep its test editor idle; load starts after preparation.')
             $zip = Join-Path $session ($id + '.zip')
             $ps = Join-Path $PSScriptRoot 'Measure-Phase.ps1'
