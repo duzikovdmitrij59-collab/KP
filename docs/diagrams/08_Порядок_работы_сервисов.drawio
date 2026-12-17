@@ -1,5 +1,4 @@
-<?xml version='1.0' encoding='UTF-8'?>
-<mxfile host="app.diagrams.net" type="device"><diagram id="scheme-08" name="Порядок работы сервисов">
+<mxfile host="app.diagrams.net" pages="1"><diagram id="scheme-08" name="Порядок работы сервисов">
     <mxGraphModel dx="1248" dy="876" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1024" background="#ffffff" math="0" shadow="0">
       <root>
         <mxCell id="0"/>
@@ -521,6 +520,7 @@
         <mxCell id="155" parent="1" style="text;html=1;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;align=center;verticalAlign=middle;spacing=0;fontFamily=Liberation Sans;fontSize=20.18018018018018;fontColor=#202020;fontStyle=0;" value="&lt;div style=&quot;white-space:nowrap;line-height:24.61981982px;text-align:center;&quot;&gt;Рабочая ВМ&lt;br&gt;VS Code&lt;/div&gt;" vertex="1">
           <mxGeometry height="52.8720720721" width="119.228603604" x="1432.27759009" y="960.951351351" as="geometry"/>
         </mxCell>
-        </root>
+      </root>
     </mxGraphModel>
-  </diagram></mxfile>
+  </diagram>
+  </mxfile>

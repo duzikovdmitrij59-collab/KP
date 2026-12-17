@@ -1,7 +1,5 @@
-<?xml version='1.0' encoding='utf-8'?>
-<mxfile host="app.diagrams.net" type="device">
-  <diagram id="scheme-05" name="Архитектура паттерна">
-    <mxGraphModel dx="2211" dy="1551" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1230" pageHeight="1510" background="#ffffff" math="0" shadow="0">
+<mxfile host="app.diagrams.net" pages="1"><diagram id="scheme-05" name="Архитектура паттерна">
+    <mxGraphModel dx="2150" dy="1508" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1230" pageHeight="1510" background="#ffffff" math="0" shadow="0">
       <root>
         <mxCell id="0"/>
         <mxCell id="1" parent="0"/>
@@ -288,7 +286,7 @@
         <mxCell id="86" parent="1" style="text;html=1;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;align=center;verticalAlign=middle;spacing=0;fontFamily=Liberation Sans;fontSize=22.0;fontColor=#202020;fontStyle=0;" value="&lt;div style=&quot;white-space:nowrap;line-height:36px;text-align:center;&quot;&gt;Пунктир — возврат результата. Цвет ответа обозначает получателя.&lt;br&gt;Отказ СВ — подтверждённая ошибка выполнения операции.&lt;/div&gt;" vertex="1">
           <mxGeometry height="66.8" width="705.3046875" x="262.34765625" y="1415.6" as="geometry"/>
         </mxCell>
-        </root>
+      </root>
     </mxGraphModel>
   </diagram>
-</mxfile>
+  </mxfile>
